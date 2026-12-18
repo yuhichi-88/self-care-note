@@ -607,3 +607,7 @@ MVPでは、AIによる分析ではなく、利用者自身が記録を振り返
 ## 画面遷移図
 
 Figma：https://www.figma.com/design/6GZD0hLmg8Z2RLYolJn8Sz/self-care-note-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E5%9B%B3?node-id=0-1&t=zF7GEsJ7Uv8rYvNX-1
+
+## ER図
+
+[ER図（dbdiagram.io）](https://dbdiagram.io/d/self-care-note-ER%E5%9B%B3-6b23c9e0a0e1079a3a856e62)
