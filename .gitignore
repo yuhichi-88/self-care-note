@@ -1,1 +1,24 @@
-/.env
+/.env*
+!/.env.example
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+
+/.bundle
+/tmp/*
+!/tmp/.keep
+
+/log/*
+!/log/.keep
+
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+/storage/*
+!/storage/.keep
+
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+/public/assets

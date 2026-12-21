@@ -5,6 +5,12 @@ services:
       dockerfile: Dockerfile.dev
     volumes:
       - .:/app
+      - bundle_data:/usr/local/bundle
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    ports:
+       - "127.0.0.1:3000:3000"
+    command: bin/rails server -b 0.0.0.0
   db:
     image: postgres:18
     environment:
@@ -14,5 +20,4 @@ services:
   
 volumes:
   db_data:
-
-  
+  bundle_data:
