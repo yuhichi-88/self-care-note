@@ -1,0 +1,5 @@
+FROM ruby:4.0.10-trixie
+
+WORKDIR /app
+
+RUN gem install -v 8.1.4.1 rails
