@@ -23,10 +23,10 @@ gem "jbuilder"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
-# Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-gem "solid_cache"
-gem "solid_queue"
-gem "solid_cable"
+# Keep Solid gems available for future use without loading them automatically.
+gem "solid_cache", require: false
+gem "solid_queue", require: false
+gem "solid_cable", require: false
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
