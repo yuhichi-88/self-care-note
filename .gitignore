@@ -22,3 +22,6 @@
 !/tmp/storage/.keep
 
 /public/assets
+
+# Ignore coverage reports
+/coverage/
