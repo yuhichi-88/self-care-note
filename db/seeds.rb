@@ -7,3 +7,15 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+Character.find_or_create_by!(name: "ねこ") do |character|
+  character.image_path = "characters/cat.png"
+end
+
+Character.find_or_create_by!(name: "いぬ") do |character|
+  character.image_path = "characters/dog.png"
+end
+
+Character.find_or_create_by!(name: "ひよこ") do |character|
+  character.image_path = "characters/chick.png"
+end
