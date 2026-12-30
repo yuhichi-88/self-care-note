@@ -45,39 +45,42 @@ RSpec.describe "authentication", type: :request do
 end
 
   it "間違ったパスワードではログインできないこと" do
-  Character.create!(name: "テスト用ねこ", image_path: "characters/cat.png")
-  User.create!(email: "test@example.com", password: "password123")
+    Character.create!(name: "テスト用ねこ", image_path: "characters/cat.png")
+    User.create!(email: "test@example.com", password: "password123")
 
-  post user_session_path, params: {
-    user: {
-      email: "test@example.com",
-      password: "password456"
+    post user_session_path, params: {
+      user: {
+        email: "test@example.com",
+        password: "password456"
+      }
     }
-  }
 
-  get root_path
-  expect(response.body).not_to include("ログアウト")
-  expect(response.body).to include("ログイン画面")
+    get root_path
+    expect(response).to redirect_to(new_user_session_path)
   end
 
   it "正常にログアウトできること" do
-  Character.create!(name: "テスト用ねこ", image_path: "characters/cat.png")
-  User.create!(email: "test@example.com", password: "password123")
+    Character.create!(name: "テスト用ねこ", image_path: "characters/cat.png")
+    User.create!(email: "test@example.com", password: "password123")
 
-  post user_session_path, params: {
-    user: {
-      email: "test@example.com",
-      password: "password123"
+    post user_session_path, params: {
+      user: {
+        email: "test@example.com",
+        password: "password123"
+      }
     }
-  }
 
-  get root_path
-  expect(response.body).to include("ログアウト")
+    get root_path
+    expect(response.body).to include("ログアウト")
 
-  delete destroy_user_session_path
+    delete destroy_user_session_path
 
-  get root_path
-  expect(response.body).not_to include(destroy_user_session_path)
-  expect(response.body).to include("ログイン画面")
+    get root_path
+    expect(response).to redirect_to(new_user_session_path)
+  end
+
+  it "未ログインの場合ログイン画面に遷移すること" do
+    get homes_index_path
+    expect(response).to redirect_to(new_user_session_path)
   end
 end
