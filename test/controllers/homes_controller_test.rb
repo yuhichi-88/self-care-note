@@ -27,6 +27,6 @@ class HomesControllerTest < ActionDispatch::IntegrationTest
     }
     get root_url
     assert_response :success
-    assert_select "h1", "self-care-note"
+    assert_select "h1", "ホーム"
   end
 end
